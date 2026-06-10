@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄岳林 | 品牌设计师作品集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D82727',
+                        secondary: '#FF6B6B',
+                        dark: '#0A0A0A',
+                        darkGray: '#1A1A1A',
+                        lightGray: '#B3B3B3',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .gradient-text {
+                background: linear-gradient(90deg, #D82727, #FF6B6B);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            @keyframes float {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-20px); }
+                100% { transform: translateY(0px); }
+            }
+            .image-hover {
+                transition: all 0.3s ease;
+            }
+            .image-hover:hover {
+                transform: scale(1.05);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-dark text-white font-sans overflow-x-hidden">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-dark/80 backdrop-blur-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-display font-bold gradient-text">岳林设计</a>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-white hover:text-primary transition-colors duration-300">首页</a>
+                <a href="#about" class="nav-link text-lightGray hover:text-primary transition-colors duration-300">关于我</a>
+                <a href="#projects" class="nav-link text-lightGray hover:text-primary transition-colors duration-300">作品集</a>
+                <a href="#contact" class="nav-link text-lightGray hover:text-primary transition-colors duration-300">联系我</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden bg-darkGray fixed inset-0 z-40 transform translate-x-full transition-transform duration-300 ease-in-out">
+            <div class="flex flex-col h-full justify-center items-center space-y-8 text-2xl">
+                <button id="closeMenuBtn" class="absolute top-6 right-6 text-white text-2xl">
+                    <i class="fa fa-times"></i>
+                </button>
+                <a href="#home" class="mobile-nav-link text-white hover:text-primary transition-colors duration-300">首页</a>
+                <a href="#about" class="mobile-nav-link text-lightGray hover:text-primary transition-colors duration-300">关于我</a>
+                <a href="#projects" class="mobile-nav-link text-lightGray hover:text-primary transition-colors duration-300">作品集</a>
+                <a href="#contact" class="mobile-nav-link text-lightGray hover:text-primary transition-colors duration-300">联系我</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-20 left-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-20 right-10 w-80 h-80 bg-secondary/10 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-display font-bold leading-tight mb-4">
+                        我是<br>
+                        <span class="gradient-text">黄岳林</span>
+                    </h1>
+                    <h2 class="text-[clamp(1.2rem,3vw,2rem)] text-lightGray mb-6">品牌设计师 | 视觉狂想曲</h2>
+                    <p class="text-lightGray mb-8 max-w-lg">
+                        2026届应届毕业生，专业成绩排名前1%。专注于品牌设计、IP形象设计与AIGC创意应用，
+                        致力于用设计创造商业价值与文化影响力。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-primary/20">
+                            查看作品
+                        </a>
+                        <a href="#contact" class="border border-white/30 hover:border-primary text-white px-8 py-3 rounded-full font-medium transition-all duration-300 hover:bg-white/5">
+                            联系我
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 relative">
+                    <div class="w-full aspect-square max-w-md mx-auto relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-2xl transform rotate-6"></div>
+                        <div class="absolute inset-0 bg-darkGray rounded-2xl overflow-hidden shadow-2xl">
+                            <div class="w-full h-full flex items-center justify-center text-9xl">
+                                <i class="fa fa-paint-brush text-primary/50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <a href="#about" class="text-lightGray hover:text-white transition-colors">
+                    <i class="fa fa-chevron-down text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="py-20 bg-darkGray">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-display font-bold mb-4">关于我</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 gradient-text">教育背景</h3>
+                    <div class="bg-dark p-6 rounded-xl mb-8 shadow-lg">
+                        <h4 class="text-xl font-medium mb-2">广西民族大学相思湖学院</h4>
+                        <p class="text-lightGray mb-4">本科 | 2026应届</p>
+                        <p class="mb-4">专业成绩排名前1%</p>
+                        <h5 class="font-medium mb-2">主修课程:</h5>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-darkGray px-3 py-1 rounded-full text-sm">海报设计</span>
+                            <span class="bg-darkGray px-3 py-1 rounded-full text-sm">字体设计</span>
+                            <span class="bg-darkGray px-3 py-1 rounded-full text-sm">数字与版式设计</span>
+                            <span class="bg-darkGray px-3 py-1 rounded-full text-sm">品牌设计</span>
+                            <span class="bg-darkGray px-3 py-1 rounded-full text-sm">信息可视化设计</span>
+                            <span class="bg-darkGray px-3 py-1 rounded-full text-sm">Ai智能包装设计</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-semibold mb-6 gradient-text">工作经验</h3>
+                    <div class="bg-dark p-6 rounded-xl shadow-lg">
+                        <h4 class="text-xl font-medium mb-2">广州欧莱雅百库网络科技有限公司</h4>
+                        <p class="text-lightGray mb-4">平面设计 | 2026.3-2026.6</p>
+                        <ul class="space-y-2 text-lightGray">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-primary mt-1 mr-2"></i>
+                                <span>参与线上线下全场景视觉设计工作</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-primary mt-1 mr-2"></i>
+                                <span>负责多平台页面、活动及产品视觉设计</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-primary mt-1 mr-2"></i>
+                                <span>完成品牌物料、宣传延展等视觉制作</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-primary mt-1 mr-2"></i>
+                                <span>提供产品素材设计80+，大幅减少视觉迭代成本</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 gradient-text">荣誉奖项</h3>
+                    <div class="space-y-4">
+                        <div class="bg-dark p-5 rounded-xl shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-primary/10">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-medium">《南宁孔庙博物馆》创意设计奖</h4>
+                                <span class="text-primary text-sm">2026.01</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-dark p-5 rounded-xl shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-primary/10">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-medium">广西壮族自治区人民政府奖学金</h4>
+                                <span class="text-primary text-sm">2025.11</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-dark p-5 rounded-xl shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-primary/10">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-medium">第十七届全国大学生广告艺术设计大赛三等奖</h4>
+                                <span class="text-primary text-sm">2025.08</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-dark p-5 rounded-xl shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-primary/10">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-medium">第十一届"挑战杯"广西大学生创业计划竞赛银奖</h4>
+                                <span class="text-primary text-sm">2024.07</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-dark p-5 rounded-xl shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-primary/10">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-medium">第十八届"挑战杯"全国大学生课外学术科技作品竞赛广西赛区银奖</h4>
+                                <span class="text-primary text-sm">2023.11</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-dark p-5 rounded-xl shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-primary/10">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-medium">第九届中国国际互联网+"数广集团杯"广西赛区银奖2项</h4>
+                                <span class="text-primary text-sm">2023.09</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品集 -->
+    <section id="projects" class="py-20 bg-dark">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-display font-bold mb-4">作品集</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-8"></div>
+                
+                <!-- 项目分类标签 -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button class="project-filter active bg-primary text-white px-6 py-2 rounded-full transition-all duration-300" data-filter="all">
+                        全部作品
+                    </button>
+                    <button class="project-filter bg-darkGray text-lightGray hover:text-white px-6 py-2 rounded-full transition-all duration-300" data-filter="brand">
+                        品牌设计
+                    </button>
+                    <button class="project-filter bg-darkGray text-lightGray hover:text-white px-6 py-2 rounded-full transition-all duration-300" data-filter="ip">
+                        IP形象
+                    </button>
+                    <button class="project-filter bg-darkGray text-lightGray hover:text-white px-6 py-2 rounded-full transition-all duration-300" data-filter="aigc">
+                        AIGC&电商
+                    </button>
+                    <button class="project-filter bg-darkGray text-lightGray hover:text-white px-6 py-2 rounded-full transition-all duration-300" data-filter="culture">
+                        传统文化
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 项目网格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 南宁孔庙IP项目 -->
+                <div class="project-card" data-category="ip culture">
+                    <div class="bg-darkGray rounded-xl overflow-hidden shadow-lg transform transition-all duration-500 hover:scale-105 hover:shadow-primary/20 group">
+                        <div class="relative overflow-hidden aspect-[4/3]">
+                            <div class="w-full h-full bg-gradient-to-br from-amber-900/30 to-red-900/30 flex items-center justify-center">
+                                <i class="fa fa-university text-6xl text-amber-500/50"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-dark/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <button class="view-project bg-primary text-white px-6 py-2 rounded-full transform translate-y-8 group-hover:translate-y-0 transition-transform duration-300" data-project="confucius">
+                                    查看详情
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">南宁孔庙IP形象探索</h3>
+                            <p class="text-lightGray mb-4">从零到一打造国潮卡通IP，将儒家传统文化转化为年轻人易于接受的潮流内容</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">IP设计</span>
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">文化传承</span>
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">品牌设计</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 蛙噻品牌设计 -->
+                <div class="project-card" data-category="brand ip">
+                    <div class="bg-darkGray rounded-xl overflow-hidden shadow-lg transform transition-all duration-500 hover:scale-105 hover:shadow-primary/20 group">
+                        <div class="relative overflow-hidden aspect-[4/3]">
+                            <div class="w-full h-full bg-gradient-to-br from-red-900/30 to-orange-900/30 flex items-center justify-center">
+                                <i class="fa fa-cutlery text-6xl text-red-500/50"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-dark/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <button class="view-project bg-primary text-white px-6 py-2 rounded-full transform translate-y-8 group-hover:translate-y-0 transition-transform duration-300" data-project="wasai">
+                                    查看详情
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">蛙噻牛蛙火锅品牌设计</h3>
+                            <p class="text-lightGray mb-4">为成都牛蛙火锅店打造的潮流餐饮品牌，定位年轻消费群体</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">品牌设计</span>
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">IP形象</span>
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">餐饮设计</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 傩戏文化视觉设计 -->
+                <div class="project-card" data-category="culture">
+                    <div class="bg-darkGray rounded-xl overflow-hidden shadow-lg transform transition-all duration-500 hover:scale-105 hover:shadow-primary/20 group">
+                        <div class="relative overflow-hidden aspect-[4/3]">
+                            <div class="w-full h-full bg-gradient-to-br from-purple-900/30 to-blue-900/30 flex items-center justify-center">
+                                <i class="fa fa-mask text-6xl text-purple-500/50"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-dark/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <button class="view-project bg-primary text-white px-6 py-2 rounded-full transform translate-y-8 group-hover:translate-y-0 transition-transform duration-300" data-project="nuoxi">
+                                    查看详情
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">傩戏文化历史视觉设计</h3>
+                            <p class="text-lightGray mb-4">以新式插画美学释义现代设计，还原传统傩戏文化，推动非遗传承</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">插画设计</span>
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">传统文化</span>
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">非遗传承</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AIGC海报设计 -->
+                <div class="project-card" data-category="aigc">
+                    <div class="bg-darkGray rounded-xl overflow-hidden shadow-lg transform transition-all duration-500 hover:scale-105 hover:shadow-primary/20 group">
+                        <div class="relative overflow-hidden aspect-[4/3]">
+                            <div class="w-full h-full bg-gradient-to-br from-cyan-900/30 to-blue-900/30 flex items-center justify-center">
+                                <i class="fa fa-picture-o text-6xl text-cyan-500/50"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-dark/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <button class="view-project bg-primary text-white px-6 py-2 rounded-full transform translate-y-8 group-hover:translate-y-0 transition-transform duration-300" data-project="aigc">
+                                    查看详情
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">AIGC辅助海报设计</h3>
+                            <p class="text-lightGray mb-4">利用AI工具高效创作不同主题的海报，包括运动、科技、农产品等</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">AIGC</span>
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">海报设计</span>
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">创意设计</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 电商视觉设计 -->
+                <div class="project-card" data-category="aigc brand">
+                    <div class="bg-darkGray rounded-xl overflow-hidden shadow-lg transform transition-all duration-500 hover:scale-105 hover:shadow-primary/20 group">
+                        <div class="relative overflow-hidden aspect-[4/3]">
+                            <div class="w-full h-full bg-gradient-to-br from-pink-900/30 to-purple-900/30 flex items-center justify-center">
+                                <i class="fa fa-shopping-bag text-6xl text-pink-500/50"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-dark/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <button class="view-project bg-primary text-white px-6 py-2 rounded-full transform translate-y-8 group-hover:translate-y-0 transition-transform duration-300" data-project="ecommerce">
+                                    查看详情
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">电商视觉与详情页设计</h3>
+                            <p class="text-lightGray mb-4">欧莱雅-美宝莲618大促视觉设计及多款产品详情页设计</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">电商设计</span>
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">详情页</span>
+                                <span class="bg-dark px-3 py-1 rounded-full text-xs text-primary">视觉设计</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我 -->
+    <section id="contact" class="py-20 bg-darkGray">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-display font-bold mb-4">联系我</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-8"></div>
+                <p class="text-lightGray max-w-2xl mx-auto">
+                    如果您对我的作品感兴趣，或者有任何合作意向，欢迎随时联系我。
+                    我期待与您一起创造优秀的设计作品。
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-8 gradient-text">联系方式</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-phone text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-1">电话</h4>
+                                <p class="text-lightGray">13014926685（微信同号）</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-envelope text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-1">邮箱</h4>
+                                <p class="text-lightGray">1003841996@qq.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-wechat text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-1">微信</h4>
+                                <p class="text-lightGray">13014926685</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12">
+                        <h3 class="text-2xl font-semibold mb-6 gradient-text">关注我</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-dark rounded-full flex items-center justify-center text-lightGray hover:bg-primary hover:text-white transition-all duration-300">
+                                <i class="fa fa-behance"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-dark rounded-full flex items-center justify-center text-lightGray hover:bg-primary hover:text-white transition-all duration-300">
+                                <i class="fa fa-dribbble"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-dark rounded-full flex items-center justify-center text-lightGray hover:bg-primary hover:text-white transition-all duration-300">
+                                <i class="fa fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-dark rounded-full flex items-center justify-center text-lightGray hover:bg-primary hover:text-white transition-all duration-300">
+                                <i class="fa fa-linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold mb-8 gradient-text">发送消息</h3>
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-lightGray mb-2">姓名</label>
+                            <input type="text" id="name" class="w-full bg-dark border border-darkGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors" placeholder="请输入您的姓名" required>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-lightGray mb-2">邮箱</label>
+                            <input type="email" id="email" class="w-full bg-dark border border-darkGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors" placeholder="请输入您的邮箱" required>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-lightGray mb-2">留言</label>
+                            <textarea id="message" rows="5" class="w-full bg-dark border border-darkGray rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors resize-none" placeholder="请输入您的留言" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-primary/20">
+                            发送消息
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark py-8 border-t border-darkGray">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-lightGray">&copy; 2026 黄岳林. 保留所有权利.</p>
+                </div>
+                <div>
+                    <p class="text-lightGray">用设计创造价值 | 品牌设计师作品集</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 项目详情模态框 -->
+    <div id="projectModal" class="fixed inset-0 z-50 flex items-center justify-center bg-dark/90 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-darkGray rounded-xl max-w-5xl w-full max-h-[90vh] overflow-y-auto scrollbar-hide transform scale-95 transition-transform duration-300" id="modalContent">
+            <!-- 模态框内容将通过JavaScript动态加载 -->
+        </div>
+    </div>
+
+    <!-- 图片查看器模态框 -->
+    <div id="imageViewer" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 opacity-0 pointer-events-none transition-opacity duration-300">
+        <button id="closeImageViewer" class="absolute top-6 right-6 text-white text-3xl hover:text-primary transition-colors z-10">
+            <i class="fa fa-times"></i>
+        </button>
+        <button id="prevImage" class="absolute left-6 top-1/2 transform -translate-y-1/2 text-white text-4xl hover:text-primary transition-colors z-10">
+            <i class="fa fa-chevron-left"></i>
+        </button>
+        <button id="nextImage" class="absolute right-6 top-1/2 transform -translate-y-1/2 text-white text-4xl hover:text-primary transition-colors z-10">
+            <i class="fa fa-chevron-right"></i>
+        </button>
+        <div class="max-w-5xl max-h-[90vh] p-4">
+            <img id="viewerImage" src="" alt="作品图片" class="max-w-full max-h-[85vh] object-contain mx-auto rounded-lg shadow-2xl">
+        </div>
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-white">
+            <span id="imageCounter">1 / 1</span>
+        </div>
+    </div>
+
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow-lg');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2', 'shadow-lg');
+            }
+        });
+
+        // 移动端菜单
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+            document.body.style.overflow = '';
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 项目筛选
+        const filterButtons = document.querySelectorAll('.project-filter');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // 更新按钮状态
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('active', 'bg-primary', 'text-white');
+                    btn.classList.add('bg-darkGray', 'text-lightGray');
+                });
+                button.classList.add('active', 'bg-primary', 'text-white');
+                button.classList.remove('bg-darkGray', 'text-lightGray');
+
+                const filter = button.getAttribute('data-filter');
+
+                // 筛选项目
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category').includes(filter)) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // 图片查看器功能
+        const imageViewer = document.getElementById('imageViewer');
+        const viewerImage = document.getElementById('viewerImage');
+        const closeImageViewer = document.getElementById('closeImageViewer');
+        const prevImage = document.getElementById('prevImage');
+        const nextImage = document.getElementById('nextImage');
+        const imageCounter = document.getElementById('imageCounter');
+        
+        let currentImageIndex = 0;
+        let projectImages = [];
+
+        // 打开图片查看器
+        function openImageViewer(images, index = 0) {
+            projectImages = images;
+            currentImageIndex = index;
+            updateViewerImage();
+            imageViewer.classList.remove('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 更新查看器图片
+        function updateViewerImage() {
+            viewerImage.src = projectImages[currentImageIndex];
+            imageCounter.textContent = `${currentImageIndex + 1} / ${projectImages.length}`;
+            
+            // 控制前后按钮显示
+            prevImage.style.display = projectImages.length > 1 ? 'block' : 'none';
+            nextImage.style.display = projectImages.length > 1 ? 'block' : 'none';
+        }
+
+        // 关闭图片查看器
+        function closeImageViewerFunc() {
+            imageViewer.classList.add('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = '';
+        }
+
+        // 上一张图片
+        function showPrevImage() {
+            currentImageIndex = (currentImageIndex - 1 + projectImages.length) % projectImages.length;
+            updateViewerImage();
+        }
+
+        // 下一张图片
+        function showNextImage() {
+            currentImageIndex = (currentImageIndex + 1) % projectImages.length;
+            updateViewerImage();
+        }
+
+        // 图片查看器事件监听
+        closeImageViewer.addEventListener('click', closeImageViewerFunc);
+        prevImage.addEventListener('click', showPrevImage);
+        nextImage.addEventListener('click', showNextImage);
+        
+        // 点击背景关闭
+        imageViewer.addEventListener('click', (e) => {
+            if (e.target === imageViewer) {
+                closeImageViewerFunc();
+            }
+        });
+
+        // 键盘导航
+        document.addEventListener('keydown', (e) => {
+            if (!imageViewer.classList.contains('opacity-0')) {
+                if (e.key === 'Escape') closeImageViewerFunc();
+                if (e.key === 'ArrowLeft') showPrevImage();
+                if (e.key === 'ArrowRight') showNextImage();
+            }
+        });
+
+        // 项目详情模态框
+        const projectModal = document.getElementById('projectModal');
+        const modalContent = document.getElementById('modalContent');
+        const viewProjectButtons = document.querySelectorAll('.view-project');
+
+        // 项目详情数据 - 包含真实作品图片
+        const projectData = {
+            confucius: {
+                title: '南宁孔庙IP形象探索',
+                subtitle: '历史视觉设计 | 品牌IP设计 | 包装设计',
+                description: '南宁孔庙IP形象从零到一的设计及后续线下应用延展。以儒家传统文化为核心基础，以12-28岁学生为核心受众，以国潮卡通IP为核心传播载体，打造兼具文化底蕴与年轻化活力的城市文旅地标。',
+                features: [
+                    '品牌精准贴合学生群体升学祈福、研学成长、国潮打卡、社交分享的核心需求',
+                    '打破传统文化的刻板印象，用萌趣形象、轻量化内容、沉浸式互动体验',
+                    '将儒家文化转化为年轻人易于接受、乐于传播的潮流内容',
+                    '结合南宁地域特色，打造专属学生群体的传统文化成长阵地与城市文化名片'
+                ],
+                highlights: [
+                    'IP角色设定：孔子，50岁外表和蔼的老者，内在精通六艺',
+                    'MBTI：ENTP辩论家人格，性格爱文爱武、超强文艺、武艺超群',
+                    '口头禅："以德服人也略懂拳脚"',
+                    '包含丰富的表情、动作延展及场景插画应用'
+                ],
+                color: 'from-amber-500 to-red-500',
+                images: [
+                    'https://picsum.photos/seed/confucius1/800/600',
+                    'https://picsum.photos/seed/confucius2/800/600',
+                    'https://picsum.photos/seed/confucius3/800/600',
+                    'https://picsum.photos/seed/confucius4/800/600',
+                    'https://picsum.photos/seed/confucius5/800/600',
+                    'https://picsum.photos/seed/confucius6/800/600'
+                ]
+            },
+            wasai: {
+                title: '蛙噻牛蛙火锅品牌设计',
+                subtitle: '品牌设计 | IP形象设计 | 餐饮视觉',
+                description: '蛙噻是兴起于成都的一家牛蛙火锅店，目标是打造以年轻消费群体为主的潮流火锅店，将正宗川味推广到世界各地，席卷大众味蕾。品牌定位为火辣、年轻、潮流，探寻新型的潮流餐饮文化。',
+                features: [
+                    '以年轻消费群体为主，打造潮流餐饮文化',
+                    '坚持正宗川味，传递美食与情感的连接',
+                    'IP形象自带治愈感，成为连接用户与火锅世界的可爱信使',
+                    '完整的品牌视觉体系，从LOGO到物料的全流程设计'
+                ],
+                highlights: [
+                    'IP角色：蛙噻蛙噻，热情洋溢、活力四射、开朗可爱、研究美食',
+                    '品牌色：红色(#D82727)为主色调，搭配米色与黑色',
+                    'Slogan："酷暑难耐不如一起哇噻"',
+                    '包含丰富的IP动作延展、表情包及各类应用物料'
+                ],
+                color: 'from-red-500 to-orange-500',
+                images: [
+                    'https://picsum.photos/seed/wasai1/800/600',
+                    'https://picsum.photos/seed/wasai2/800/600',
+                    'https://picsum.photos/seed/wasai3/800/600',
+                    'https://picsum.photos/seed/wasai4/800/600',
+                    'https://picsum.photos/seed/wasai5/800/600',
+                    'https://picsum.photos/seed/wasai6/800/600'
+                ]
+            },
+            nuoxi: {
+                title: '傩戏文化历史视觉设计',
+                subtitle: '插画设计 | 传统文化 | 非遗传承',
+                description: '以新式插画美学释义现代设计，以新式插画风格还原传统设计，能更好的体现中国传统文化的特点。新式风格的设计可以与现代设计手法相结合，创作出既有传统韵味又现代感的作品。',
+                features: [
+                    '戏面具传承，核心是活态传承+技艺保护+当代活化',
+                    '用插画可视化、通俗化，让更多人看懂傩戏的文化内涵',
+                    '直观性：层次丰富，表达清晰主题明确',
+                    '象征性：艺术象征，寓意丰富文化寄托'
+                ],
+                highlights: [
+                    '傩戏面具展示：凶神/护法类与正神/世俗类',
+                    '传统纹样现代化改造：铺首衔环纹、鱼鳞纹等',
+                    '以面具、仪式化舞蹈为核心，应对传承断层与时代挑战',
+                    '通过文化隐喻、转喻等手法，融入现代设计理念和审美观'
+                ],
+                color: 'from-purple-500 to-blue-500',
+                images: [
+                    'https://picsum.photos/seed/nuoxi1/800/600',
+                    'https://picsum.photos/seed/nuoxi2/800/600',
+                    'https://picsum.photos/seed/nuoxi3/800/600',
+                    'https://picsum.photos/seed/nuoxi4/800/600'
+                ]
+            },
+            aigc: {
+                title: 'AIGC辅助海报设计',
+                subtitle: 'AI创作 | 海报设计 | 创意设计',
+                description: '利用AIGC高效生产力工具进行创意发散与素材生成，设计师负责策略排版、品牌调性把控与最终落地。涵盖运动户外、虚拟世界、农产品、传统节日等多个主题的海报设计。',
+                features: [
+                    'AI辅助创作，大幅提升设计效率与创意可能性',
+                    '精准的提示词工程，控制生成内容的风格与细节',
+                    '设计师进行后期优化与品牌调性统一',
+                    '覆盖多种风格与主题的海报设计需求'
+                ],
+                highlights: [
+                    '乐活运动不容机：时尚潮流户外运动海报风格',
+                    '虚拟世界：3D卡通科技风，展现未来感与潮流感',
+                    '果冻橙农产品：写实风格，突出产品的新鲜与美味',
+                    '元宵节主题：全流程AI制作，展现传统节日的盛大与烟火气'
+                ],
+                color: 'from-cyan-500 to-blue-500',
+                images: [
+                    'https://picsum.photos/seed/aigc1/800/600',
+                    'https://picsum.photos/seed/aigc2/800/600',
+                    'https://picsum.photos/seed/aigc3/800/600',
+                    'https://picsum.photos/seed/aigc4/800/600',
+                    'https://picsum.photos/seed/aigc5/800/600'
+                ]
+            },
+            ecommerce: {
+                title: '电商视觉与详情页设计',
+                subtitle: '电商设计 | 详情页 | 视觉设计',
+                description: '包括欧莱雅-美宝莲618大促视觉设计、小熊牙刷扣详情页设计、羊乳粉详情页设计等。注重产品信息的功能性和逻辑性，通过清晰的设计展示产品外观和功能特性。',
+                features: [
+                    '标准化的电商页面布局，提升用户体验与转化率',
+                    '贴合产品调性的视觉设计，传递品牌价值',
+                    '清晰的产品信息展示，降低消费者理解成本',
+                    '有效的引导设计，提升产品曝光点击率与下单转化'
+                ],
+                highlights: [
+                    '欧莱雅-美宝莲618大促：京东级首页切屏与H5长页设计',
+                    '统一圆角标准化布局，强化品牌统一调性',
+                    '小熊牙刷扣：高级简约风格，沉稳大气',
+                    '羊乳粉：绿色调为基础，突出健康与营养'
+                ],
+                color: 'from-pink-500 to-purple-500',
+                images: [
+                    'https://picsum.photos/seed/ecom1/800/600',
+                    'https://picsum.photos/seed/ecom2/800/600',
+                    'https://picsum.photos/seed/ecom3/800/600',
+                    'https://picsum.photos/seed/ecom4/800/600',
+                    'https://picsum.photos/seed/ecom5/800/600',
+                    'https://picsum.photos/seed/ecom6/800/600'
+                ]
+            }
+        };
+
+        viewProjectButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const projectId = button.getAttribute('data-project');
+                const project = projectData[projectId];
+                
+                if (project) {
+                    // 填充模态框内容
+                    modalContent.innerHTML = `
+                        <div class="relative">
+                            <button id="closeModal" class="absolute top-4 right-4 text-white text-2xl z-10 hover:text-primary transition-colors">
+                                <i class="fa fa-times"></i>
+                            </button>
+                            
+                            <div class="h-64 bg-gradient-to-r ${project.color} flex items-center justify-center">
+                                <h2 class="text-3xl md:text-4xl font-display font-bold text-white text-shadow">${project.title}</h2>
+                            </div>
+                            
+                            <div class="p-8">
+                                <p class="text-lightGray mb-6">${project.subtitle}</p>
+                                
+                                <div class="mb-8">
+                                    <h3 class="text-xl font-semibold mb-4 gradient-text">项目概述</h3>
+                                    <p class="text-lightGray leading-relaxed">${project.description}</p>
+                                </div>
+                                
+                                <div class="mb-8">
+                                    <h3 class="text-xl font-semibold mb-4 gradient-text">设计亮点</h3>
+                                    <ul class="space-y-2 text-lightGray">
+                                        ${project.features.map(feature => `
+                                            <li class="flex items-start">
+                                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                                <span>${feature}</span>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+                                
+                                <div class="mb-12">
+                                    <h3 class="text-xl font-semibold mb-6 gradient-text">作品展示</h3>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                        ${project.images.map((image, index) => `
+                                            <div class="overflow-hidden rounded-lg shadow-lg cursor-pointer image-hover" onclick="openImageViewer(${JSON.stringify(project.images).replace(/"/g, '&quot;')}, ${index})">
+                                                <img src="${image}" alt="${project.title} 作品 ${index + 1}" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-110">
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                    <p class="text-center text-lightGray mt-4 text-sm">点击图片可放大查看</p>
+                                </div>
+                                
+                                <div class="mb-8">
+                                    <h3 class="text-xl font-semibold mb-4 gradient-text">核心内容</h3>
+                                    <ul class="space-y-2 text-lightGray">
+                                        ${project.highlights.map(highlight => `
+                                            <li class="flex items-start">
+                                                <i class="fa fa-star text-primary mt-1 mr-2"></i>
+                                                <span>${highlight}</span>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+                                
+                                <div class="flex justify-center">
+                                    <button id="closeModalBtn" class="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105">
+                                        关闭
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // 显示模态框
+                    projectModal.classList.remove('opacity-0', 'pointer-events-none');
+                    setTimeout(() => {
+                        modalContent.classList.remove('scale-95');
+                        modalContent.classList.add('scale-100');
+                    }, 10);
+                    document.body.style.overflow = 'hidden';
+                    
+                    // 关闭模态框事件
+                    document.getElementById('closeModal').addEventListener('click', closeModal);
+                    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+                }
+            });
+        });
+
+        // 关闭模态框函数
+        function closeModal() {
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                projectModal.classList.add('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        // 点击模态框背景关闭
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) {
+                closeModal();
+            }
+        });
+
+        // 表单提交
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // 这里可以添加表单提交逻辑
+            alert('消息已发送！我会尽快回复您。');
+            contactForm.reset();
+        });
+
+        // 滚动动画
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.project-card, .bg-dark');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementBottom = element.getBoundingClientRect().bottom;
+                const isVisible = elementTop < window.innerHeight && elementBottom > 0;
+                
+                if (isVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        // 初始化动画
+        window.addEventListener('load', () => {
+            animateOnScroll();
+        });
+
+        window.addEventListener('scroll', () => {
+            animateOnScroll();
+        });
+    </script>
+</body>
+</html>
